@@ -5,6 +5,7 @@ import { Rule } from "@/components/layout/section";
 import { Ripple } from "@/components/ui/ripple";
 import { nav, contact, site } from "@/content/site";
 import { registrations, consent } from "@/content/credentials";
+import { offers } from "@/content/services";
 import { ev } from "@/lib/analytics";
 
 /**
@@ -23,7 +24,7 @@ export function Footer() {
       <Ripple className="right-0 bottom-0 size-[720px] translate-x-1/2 translate-y-1/2 text-green-600 opacity-70 lg:size-[960px]" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Image
               src="/brand/fsws-white.svg"
@@ -35,10 +36,28 @@ export function Footer() {
             <p className="mt-5 text-lg font-extrabold tracking-[-0.015em]">
               {site.legalName}
             </p>
-            <p className="mt-2 max-w-[34ch] text-sm text-green-200">
-              {contact.address}
-            </p>
+            <address className="mt-2 max-w-[34ch] text-sm text-green-200 not-italic">
+              {contact.registeredOffice}
+            </address>
           </div>
+
+          <nav aria-label="Services">
+            <p className="text-[0.7rem] font-bold tracking-[0.16em] text-green-200 uppercase">
+              Services
+            </p>
+            <ul className="mt-4 flex flex-col gap-2.5">
+              {offers.map((o) => (
+                <li key={o.slug}>
+                  <Link
+                    href={`/services/${o.slug}`}
+                    className="rounded-sm text-sm text-white/90 transition-colors hover:text-white"
+                  >
+                    {o.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <nav aria-label="Footer">
             <p className="text-[0.7rem] font-bold tracking-[0.16em] text-green-200 uppercase">

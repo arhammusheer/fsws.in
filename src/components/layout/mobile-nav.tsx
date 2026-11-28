@@ -13,6 +13,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { nav, cta } from "@/content/site";
+import { offers } from "@/content/services";
 import { ev } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
@@ -69,6 +70,19 @@ export function MobileNav({ solid = true }: { solid?: boolean }) {
                   className="block border-b border-ink-200 py-4 text-lg font-bold text-green-900"
                 >
                   {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-4 flex flex-col">
+            {offers.map((o) => (
+              <li key={o.slug}>
+                <Link
+                  href={`/services/${o.slug}`}
+                  onClick={() => setOpen(false)}
+                  className="block py-2 text-sm font-medium text-ink-600"
+                >
+                  {o.name}
                 </Link>
               </li>
             ))}

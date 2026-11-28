@@ -87,6 +87,12 @@ const CARDS = [
     title: "What we take on, and what you get back",
   },
   {
+    // The service pages share this one, for the reason given at materials/[slug].
+    dir: "services/[slug]",
+    eyebrow: "Services",
+    title: "What we take on, and what you get back",
+  },
+  {
     dir: "products",
     eyebrow: "Products",
     title: "What the material becomes",

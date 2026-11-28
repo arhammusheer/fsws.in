@@ -7,8 +7,8 @@ import { Footer } from "@/components/layout/footer";
 import { PageTransition } from "@/components/layout/page-transition";
 import { RoutePrefetch } from "@/components/layout/route-prefetch";
 import { Analytics } from "@/components/analytics/analytics";
-import { site, contact } from "@/content/site";
-import { registrations } from "@/content/credentials";
+import { site } from "@/content/site";
+import { organizationJsonLd } from "@/lib/jsonld";
 import { HEADER_OFFSET } from "@/lib/layout";
 
 /* next/font downloads and self-hosts at build time, so there is no runtime
@@ -28,27 +28,29 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const HOME_TITLE = `${site.homeTitle} | ${site.name}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Waste management, evidenced`,
+    default: HOME_TITLE,
     template: `%s | ${site.shortName}`,
   },
-  description: site.description,
+  description: site.homeDescription,
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} | Waste management, evidenced`,
-    description: site.description,
+    title: HOME_TITLE,
+    description: site.homeDescription,
   },
   // Every route sets its own openGraph through lib/seo.ts. This block is the
   // homepage's card and the fallback for anything that does not.
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | Waste management, evidenced`,
-    description: site.description,
+    title: HOME_TITLE,
+    description: site.homeDescription,
   },
   keywords: [
     "waste management Haridwar",
@@ -56,6 +58,10 @@ export const metadata: Metadata = {
     "end-use certificate",
     "UKPCB consent",
     "waste segregation SIDCUL",
+    "boiler ash removal Haridwar",
+    "ETP sludge removal",
+    "canteen waste composting",
+    "factory scrap buyer Haridwar",
     "fly ash bricks",
     "compost Haridwar",
   ],
@@ -95,31 +101,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#175c25",
 };
-
-/** JSON-LD carrying the real registration numbers, so the entity is
- *  machine-identifiable rather than just another company page. */
-function organizationJsonLd() {
-  const cin = registrations.find((r) => r.label === "CIN")?.value;
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: site.legalName,
-    alternateName: site.shortName,
-    url: site.url,
-    description: site.description,
-    foundingDate: site.founded,
-    identifier: cin,
-    email: contact.email,
-    telephone: contact.phone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "SIDCUL",
-      addressLocality: site.locality,
-      addressRegion: site.region,
-      addressCountry: site.country,
-    },
-  };
-}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

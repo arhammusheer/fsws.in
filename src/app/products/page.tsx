@@ -13,9 +13,9 @@ import { productLines, products, productsIn } from "@/content/products";
 import { cta } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Products",
+  title: "Fly ash bricks, planters, compost and cattle feed from Haridwar",
   description:
-    "EcoBricks, TerraPots, TerraVita compost and cattle feed. What the collected material becomes, off the ash line and the green line.",
+    "EcoBricks and TerraPots pressed from boiler and fly ash, TerraVita compost and cattle feed, made at our consented works at SIDCUL, Haridwar.",
   path: "/products",
 });
 

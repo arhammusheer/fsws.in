@@ -8,7 +8,10 @@ export const site = {
   name: "FirstSources Waste Solutions",
   shortName: "FSWS",
   legalName: "FirstSources Waste Solutions Private Limited",
-  url: "https://fsws.in",
+  /** The one public origin. Vercel serves www.fsws.in and redirects the apex
+   *  to it, so canonical tags, og:url, JSON-LD, robots.txt and the sitemap all
+   *  name www. Everything that needs an absolute URL builds it from this. */
+  url: "https://www.fsws.in",
   /** Used as the default meta description and in the JSON-LD. */
   description:
     "Waste management for industrial and commercial sites in Uttarakhand. A named end use for every stream, with the certificate that evidences it.",
@@ -16,6 +19,11 @@ export const site = {
   region: "Uttarakhand",
   country: "IN",
   founded: "2019",
+  /** Homepage title and description: what FSWS does, where, in the words a
+   *  plant buyer searches with. `description` above stays the house line. */
+  homeTitle: "Industrial waste management and scrap buying, SIDCUL Haridwar",
+  homeDescription:
+    "Boiler ash, non-hazardous ETP sludge, canteen and garden waste collected from factories at SIDCUL Haridwar, and factory scrap bought. UKPCB consented.",
 } as const;
 
 export const contact = {
@@ -27,7 +35,17 @@ export const contact = {
   address: "SIDCUL, Haridwar, Uttarakhand",
   /** As printed on the letterhead. Used where the legal entity has to be named in full. */
   registeredOffice: "P3A-221-222, Deep Ganga Apartments, Sector-5, SIDCUL, Haridwar, Uttarakhand 249403",
+  /** The same address in parts, for the JSON-LD PostalAddress. */
+  registeredOfficeParts: {
+    street: "P3A-221-222, Deep Ganga Apartments, Sector-5, SIDCUL",
+    locality: "Haridwar",
+    region: "Uttarakhand",
+    postalCode: "249403",
+  },
 } as const;
+
+/** The exclusion line from every FSWS service quote. */
+export const exclusion = "We do not collect hazardous or biomedical waste.";
 
 export const nav = [
   { label: "Materials", href: "/materials" },

@@ -80,6 +80,37 @@ export const serviceSchema = z.object({
   points: z.array(prose).min(1),
 });
 
+/**
+ * A page for one thing FSWS is paid to take away, or buys. Every line is
+ * transcribed from a quote, purchase order, certificate or the operations
+ * record; prices are described by basis only, never as figures.
+ */
+export const offerSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  /** Short name for links and navigation. */
+  name: z.string(),
+  /** The page's <title>, in the words a buyer searches with: service, place. */
+  title: z.string().max(80),
+  description: prose.refine((v) => v.length <= 170, "meta description over 170 characters"),
+  heading: prose,
+  lede: prose,
+  /** One line for the cards on the homepage and /services. */
+  summary: prose,
+  /** "service": the client pays FSWS. "purchase": FSWS pays the client. */
+  direction: z.enum(["service", "purchase"]),
+  /** Preselects the enquiry form's stream (content/enquiry.ts). */
+  enquiry: z.string(),
+  items: z.array(prose).min(1),
+  area: prose,
+  steps: z.array(prose).min(1),
+  documents: z.array(prose).min(1),
+  pricing: prose,
+  notTaken: z.array(prose).min(1),
+  /** Related stream and product pages, for internal links. */
+  stream: z.string().optional(),
+  product: z.string().optional(),
+});
+
 export const productSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),

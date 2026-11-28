@@ -35,7 +35,7 @@ const origin = new URL(args.find((a) => /^https?:\/\//.test(a)) ?? "http://local
 const asHost = option("--as-host");
 const WAIT_MS = Number(option("--wait") ?? 5000);
 const WEBSITE_ID = "0fd66db2-50d0-4daa-ac77-47465329c541";
-const PAGES = ["/", "/contact", "/services", "/privacy", "/no-such-page"];
+const PAGES = ["/", "/contact", "/services", "/services/boiler-ash-removal", "/privacy", "/no-such-page"];
 
 const base = new URL(origin);
 if (asHost) base.hostname = asHost;

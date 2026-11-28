@@ -2,6 +2,9 @@ import { after, NextResponse } from "next/server";
 import { z } from "zod";
 
 import { contact } from "@/content/site";
+import {
+  enquiryLocations, enquiryStreams, enquiryUrgencies, enquiryVolumes, labelOf, valuesOf,
+} from "@/content/enquiry";
 import { postServerEvent } from "@/lib/server-events";
 
 /**
@@ -14,17 +17,32 @@ import { postServerEvent } from "@/lib/server-events";
  * queues to the log while the key is being provisioned.
  */
 
-const enquirySchema = z.object({
-  name: z.string().min(1, "Tell us your name").max(120),
-  organisation: z.string().max(160).optional().or(z.literal("")),
-  email: z.email("That email address does not look right").max(180),
-  phone: z.string().max(40).optional().or(z.literal("")),
-  message: z.string().min(10, "A little more detail would help").max(4000),
-  /** Honeypot. Accepts anything on purpose: rejecting it in the schema returns
-   *  a validation error that tells a bot the field is a trap. It is inspected
-   *  after parsing instead, and a filled one is accepted silently. */
-  website: z.string().max(200).optional(),
-});
+/** An optional select: one of the listed values, or left blank. */
+const choice = <T extends readonly { value: string }[]>(list: T) =>
+  z.enum(valuesOf(list)).optional().or(z.literal(""));
+
+const enquirySchema = z
+  .object({
+    name: z.string().min(1, "Tell us your name").max(120),
+    organisation: z.string().max(160).optional().or(z.literal("")),
+    email: z.email("That email address does not look right").max(180),
+    phone: z.string().max(40).optional().or(z.literal("")),
+    stream: choice(enquiryStreams),
+    location: choice(enquiryLocations),
+    volume: choice(enquiryVolumes),
+    urgency: choice(enquiryUrgencies),
+    message: z.string().max(4000).optional().or(z.literal("")),
+    /** Honeypot. Accepts anything on purpose: rejecting it in the schema returns
+     *  a validation error that tells a bot the field is a trap. It is inspected
+     *  after parsing instead, and a filled one is accepted silently. */
+    website: z.string().max(200).optional(),
+  })
+  // The stream select can stand in for the message; with neither there is
+  // nothing to reply to.
+  .refine((d) => Boolean(d.stream) || (d.message?.trim().length ?? 0) >= 10, {
+    message: "Choose the waste stream, or tell us a little more in the message",
+    path: ["message"],
+  });
 
 /** Crude in-memory rate limit. Enough to stop a script hammering the form;
  *  it resets on deploy, which is acceptable for this volume. */
@@ -84,15 +102,20 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  const stream = labelOf(enquiryStreams, data.stream);
   const body = [
     `Name: ${data.name}`,
     data.organisation ? `Organisation: ${data.organisation}` : null,
     `Email: ${data.email}`,
     data.phone ? `Phone: ${data.phone}` : null,
+    `Waste stream: ${stream ?? "not given"}`,
+    `Site location: ${labelOf(enquiryLocations, data.location) ?? "not given"}`,
+    `Approximate volume: ${labelOf(enquiryVolumes, data.volume) ?? "not given"}`,
+    `Urgency: ${labelOf(enquiryUrgencies, data.urgency) ?? "not given"}`,
     "",
-    data.message,
+    data.message?.trim() || "(no message)",
   ]
-    .filter(Boolean)
+    .filter((line) => line !== null)
     .join("\n");
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -124,7 +147,7 @@ export async function POST(request: Request) {
         from: process.env.ENQUIRY_FROM ?? "site@fsws.in",
         to: [contact.email],
         reply_to: data.email,
-        subject: `Enquiry from ${data.name}${data.organisation ? `, ${data.organisation}` : ""}`,
+        subject: `Enquiry from ${data.name}${data.organisation ? `, ${data.organisation}` : ""}${stream ? `: ${stream}` : ""}`,
         text: body,
       }),
     });
@@ -151,11 +174,14 @@ export async function POST(request: Request) {
   }
 
   // Counted only once Resend has accepted it: never for the honeypot, the
-  // rate limit, a validation failure or a missing key. Flags, not values.
+  // rate limit, a validation failure or a missing key. Flags and the fixed
+  // select values, never anything typed.
   after(() =>
     postServerEvent("enquiry_received", "/contact", {
       has_org: Boolean(data.organisation),
       has_phone: Boolean(data.phone),
+      stream: data.stream || "unset",
+      urgency: data.urgency || "unset",
     }),
   );
 

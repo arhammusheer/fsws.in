@@ -7,6 +7,7 @@ import { Container, Label, Section } from "@/components/layout/section";
 import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import { streamBySlug, streams } from "@/content/streams";
+import { offerForStream } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -21,8 +22,8 @@ export async function generateMetadata({
   if (!stream) return {};
   const name = stream.qualifier ? `${stream.name}, ${stream.qualifier}` : stream.name;
   return pageMetadata({
-    title: name,
-    description: stream.summary,
+    title: `${name}: collection and end use, Haridwar`,
+    description: `${stream.summary} Collected from industrial sites in Uttarakhand.`,
     path: `/materials/${stream.slug}`,
   });
 }
@@ -32,6 +33,7 @@ export default async function StreamPage({ params }: PageProps<"/materials/[slug
   const stream = streamBySlug(slug);
   if (!stream) notFound();
   const inHouse = stream.processedBy === "fsws";
+  const offer = offerForStream(stream.slug);
 
   return (
     <>
@@ -68,6 +70,21 @@ export default async function StreamPage({ params }: PageProps<"/materials/[slug
                       : "The licence sits with the processor, so they issue the certificate and we forward it unaltered."}
                   </dd>
                 </div>
+                {offer ? (
+                  <div>
+                    <dt className="text-[0.7rem] font-bold tracking-[0.16em] text-green-600 uppercase">
+                      Service
+                    </dt>
+                    <dd className="mt-1.5">
+                      <Link
+                        href={`/services/${offer.slug}`}
+                        className="rounded-sm font-medium text-green-900 underline underline-offset-4 hover:text-green-600"
+                      >
+                        {offer.name}
+                      </Link>
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
             </Panel>
 

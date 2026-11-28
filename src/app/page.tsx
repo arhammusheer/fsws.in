@@ -7,6 +7,7 @@ import { ComplianceStrip } from "@/components/sections/compliance-strip";
 import { ClientProof } from "@/components/sections/client-proof";
 import { Custody } from "@/components/sections/custody";
 import { FaqSection } from "@/components/sections/faq";
+import { OfferCards } from "@/components/sections/offer-cards";
 import {
   Container,
   Section,
@@ -16,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import { products } from "@/content/products";
 import { faqs } from "@/content/services";
-import { cta } from "@/content/site";
+import { cta, exclusion } from "@/content/site";
 import { ev } from "@/lib/analytics";
 import { HEADER_OFFSET_NEGATIVE } from "@/lib/layout";
 
@@ -36,6 +37,24 @@ export default function Home() {
         {/* watched by the header to decide when to go solid */}
         <div data-hero-sentinel aria-hidden="true" />
       </div>
+
+      {/* ══ what we collect ═══════════════════════════════════════
+          The first question a plant buyer has: can you take my stream. One
+          card per service page, in the words they search with. Light ground,
+          between the deep threshold and the tinted client wall. */}
+      <Section ground="light">
+        <Container>
+          <SectionHeader
+            eyebrow="For factories at SIDCUL Haridwar"
+            title="What we collect, and what we buy"
+            lede={exclusion}
+          />
+          <div className="mt-12 lg:mt-16">
+            <OfferCards tone="tint" />
+          </div>
+        </Container>
+      </Section>
+
       <ClientProof />
 
       <Custody />
