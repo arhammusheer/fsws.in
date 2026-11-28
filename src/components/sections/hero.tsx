@@ -6,6 +6,7 @@ import { Container, Label, Section } from "@/components/layout/section";
 import { Button } from "@/components/ui/button";
 import { consent } from "@/content/credentials";
 import { cta } from "@/content/site";
+import { ev } from "@/lib/analytics";
 
 /**
  * A single column of type over the footage.
@@ -51,7 +52,7 @@ export function Hero() {
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button asChild size="lg" variant="light">
-              <Link href={cta.primary.href}>
+              <Link href={cta.primary.href} {...ev("cta_contact", { at: "hero", intent: cta.primary.intent })}>
                 {cta.primary.label}
                 <ArrowRightIcon aria-hidden="true" />
               </Link>

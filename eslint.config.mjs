@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Leftover bundle from the old Vite site, untracked.
+    "dist/**",
   ]),
 ]);
 

@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { nav, cta, site } from "@/content/site";
+import { ev } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { HEADER_SOLID, HEADER_TALL } from "@/lib/layout";
 
@@ -205,7 +206,9 @@ export function Header() {
 
         <div className="ml-auto hidden lg:ml-4 lg:block">
           <Button asChild size="sm" variant={solid ? "primary" : "light"}>
-            <Link href={cta.primary.href}>{cta.primary.label}</Link>
+            <Link href={cta.primary.href} {...ev("cta_contact", { at: "header", intent: cta.primary.intent })}>
+              {cta.primary.label}
+            </Link>
           </Button>
         </div>
 

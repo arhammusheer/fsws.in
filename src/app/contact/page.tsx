@@ -8,6 +8,7 @@ import { Container, Label, Section } from "@/components/layout/section";
 import { Panel } from "@/components/ui/panel";
 import { contact } from "@/content/site";
 import { consent, registrations } from "@/content/credentials";
+import { ev } from "@/lib/analytics";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
@@ -36,9 +37,9 @@ export default function ContactPage() {
               <Panel tone="tint" radius="xl" className="p-6">
                 <Label>Direct</Label>
                 <ul className="mt-4 space-y-2 font-mono text-sm">
-                  <li><a href={`mailto:${contact.email}`} className="rounded-sm text-green-900 transition-colors hover:text-green-600">{contact.email}</a></li>
-                  <li><a href={contact.phoneHref} className="rounded-sm text-green-900 transition-colors hover:text-green-600">{contact.phone}</a></li>
-                  <li><a href={contact.altPhoneHref} className="rounded-sm text-green-900 transition-colors hover:text-green-600">{contact.altPhone}</a></li>
+                  <li><a href={`mailto:${contact.email}`} {...ev("email", { at: "contact" })} className="rounded-sm text-green-900 transition-colors hover:text-green-600">{contact.email}</a></li>
+                  <li><a href={contact.phoneHref} {...ev("call", { at: "contact", line: "primary" })} className="rounded-sm text-green-900 transition-colors hover:text-green-600">{contact.phone}</a></li>
+                  <li><a href={contact.altPhoneHref} {...ev("call", { at: "contact", line: "alt" })} className="rounded-sm text-green-900 transition-colors hover:text-green-600">{contact.altPhone}</a></li>
                 </ul>
               </Panel>
 

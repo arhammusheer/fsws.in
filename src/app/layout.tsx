@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PageTransition } from "@/components/layout/page-transition";
 import { RoutePrefetch } from "@/components/layout/route-prefetch";
+import { Analytics } from "@/components/analytics/analytics";
 import { site, contact } from "@/content/site";
 import { registrations } from "@/content/credentials";
 import { HEADER_OFFSET } from "@/lib/layout";
@@ -159,6 +160,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
         </PageTransition>
+        {/* Umami, on Vercel production only. */}
+        <Analytics />
       </body>
     </html>
   );

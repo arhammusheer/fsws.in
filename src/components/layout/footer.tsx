@@ -5,6 +5,7 @@ import { Rule } from "@/components/layout/section";
 import { Ripple } from "@/components/ui/ripple";
 import { nav, contact, site } from "@/content/site";
 import { registrations, consent } from "@/content/credentials";
+import { ev } from "@/lib/analytics";
 
 /**
  * The ripple is centred on the footer's bottom-right corner, so three quarters
@@ -51,6 +52,7 @@ export function Footer() {
                 // reference for whoever makes FSWS documents, not a page competing
                 // with the site. The footer is where you go looking for it.
                 { label: "Brand", href: "/brand" },
+                { label: "Privacy", href: "/privacy" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
@@ -65,6 +67,7 @@ export function Footer() {
               <li>
                 <a
                   href="/fsws-company-profile.pdf"
+                  {...ev("file_download", { file: "fsws-company-profile.pdf", at: "footer" })}
                   className="rounded-sm text-sm text-white/90 transition-colors hover:text-white"
                 >
                   Company profile
@@ -80,17 +83,17 @@ export function Footer() {
             </p>
             <ul className="mt-4 flex flex-col gap-2.5 font-mono text-sm">
               <li>
-                <a href={`mailto:${contact.email}`} className="rounded-sm text-white/90 transition-colors hover:text-white">
+                <a href={`mailto:${contact.email}`} {...ev("email", { at: "footer" })} className="rounded-sm text-white/90 transition-colors hover:text-white">
                   {contact.email}
                 </a>
               </li>
               <li>
-                <a href={contact.phoneHref} className="rounded-sm text-white/90 transition-colors hover:text-white">
+                <a href={contact.phoneHref} {...ev("call", { at: "footer", line: "primary" })} className="rounded-sm text-white/90 transition-colors hover:text-white">
                   {contact.phone}
                 </a>
               </li>
               <li>
-                <a href={contact.altPhoneHref} className="rounded-sm text-white/90 transition-colors hover:text-white">
+                <a href={contact.altPhoneHref} {...ev("call", { at: "footer", line: "alt" })} className="rounded-sm text-white/90 transition-colors hover:text-white">
                   {contact.altPhone}
                 </a>
               </li>

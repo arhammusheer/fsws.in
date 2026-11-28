@@ -17,6 +17,7 @@ import { Panel } from "@/components/ui/panel";
 import { products } from "@/content/products";
 import { faqs } from "@/content/services";
 import { cta } from "@/content/site";
+import { ev } from "@/lib/analytics";
 import { HEADER_OFFSET_NEGATIVE } from "@/lib/layout";
 
 export default function Home() {
@@ -106,7 +107,7 @@ export default function Home() {
             />
             <div className="flex flex-wrap gap-3 lg:justify-end">
               <Button asChild size="lg" variant="light">
-                <Link href={cta.primary.href}>
+                <Link href={cta.primary.href} {...ev("cta_contact", { at: "home", intent: cta.primary.intent })}>
                   {cta.primary.label}
                   <ArrowRightIcon aria-hidden="true" />
                 </Link>
