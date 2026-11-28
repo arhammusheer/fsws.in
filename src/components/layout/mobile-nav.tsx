@@ -13,6 +13,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { nav, cta } from "@/content/site";
+import { ev } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 /**
@@ -75,7 +76,11 @@ export function MobileNav({ solid = true }: { solid?: boolean }) {
         </nav>
 
         <Button asChild size="lg" className="mt-8 w-full">
-          <Link href={cta.primary.href} onClick={() => setOpen(false)}>
+          <Link
+            href={cta.primary.href}
+            onClick={() => setOpen(false)}
+            {...ev("cta_contact", { at: "mobile_nav", intent: cta.primary.intent })}
+          >
             {cta.primary.label}
           </Link>
         </Button>

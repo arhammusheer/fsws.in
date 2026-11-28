@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Panel } from "@/components/ui/panel";
 import { contact } from "@/content/site";
+import { ev, track } from "@/lib/analytics";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -22,23 +23,35 @@ export function EnquiryForm() {
     setStatus("sending");
     setError(null);
     const payload = Object.fromEntries(new FormData(event.currentTarget).entries());
+    const filled = (name: string) => typeof payload[name] === "string" && payload[name].trim() !== "";
+    // A filled honeypot is accepted by the server but is not a person.
+    const human = !filled("website");
+    let response: Response;
     try {
-      const response = await fetch("/api/enquiry", {
+      response = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const result = await response.json();
-      if (!response.ok || !result.ok) {
-        setError(result.error ?? "Something went wrong.");
-        setStatus("error");
-        return;
-      }
-      setStatus("sent");
     } catch {
+      if (human) track("enquiry_error", { reason: "network" });
       setError(`Could not send. Please email ${contact.email}.`);
       setStatus("error");
+      return;
     }
+    const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+    if (!response.ok || !result.ok) {
+      if (human) {
+        track("enquiry_error", {
+          reason: response.status === 400 ? "validation" : response.status === 429 ? "rate_limit" : "server",
+        });
+      }
+      setError(result.error ?? `Could not send. Please email ${contact.email}.`);
+      setStatus("error");
+      return;
+    }
+    if (human) track("enquiry_sent", { has_org: filled("organisation"), has_phone: filled("phone") });
+    setStatus("sent");
   }
 
   if (status === "sent") {
@@ -105,7 +118,7 @@ export function EnquiryForm() {
         </Button>
         <p className="text-sm text-ink-600">
           Or email{" "}
-          <a href={`mailto:${contact.email}`} className="rounded-sm font-medium text-green-600 underline">
+          <a href={`mailto:${contact.email}`} {...ev("email", { at: "form" })} className="rounded-sm font-medium text-green-600 underline">
             {contact.email}
           </a>
         </p>

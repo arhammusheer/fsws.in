@@ -25,6 +25,8 @@ export const contact = {
   altPhone: "+91 74095 16090",
   altPhoneHref: "tel:+917409516090",
   address: "SIDCUL, Haridwar, Uttarakhand",
+  /** As printed on the letterhead. Used where the legal entity has to be named in full. */
+  registeredOffice: "P3A-221-222, Deep Ganga Apartments, Sector-5, SIDCUL, Haridwar, Uttarakhand 249403",
 } as const;
 
 export const nav = [
@@ -35,7 +37,11 @@ export const nav = [
   { label: "About", href: "/about" },
 ] as const;
 
+/** Calls to action. `intent` is what a /contact link is for, sent with its
+ *  cta_contact event (lib/analytics.ts); each component adds where it sits. */
 export const cta = {
-  primary: { label: "Talk to us", href: "/contact" },
+  primary: { label: "Talk to us", href: "/contact", intent: "talk" },
+  documents: { label: "Request documents", href: "/contact", intent: "documents" },
+  testResults: { label: "Request test results", href: "/contact", intent: "test_results" },
   secondary: { label: "View credentials", href: "/credentials" },
 } as const;

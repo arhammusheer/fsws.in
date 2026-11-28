@@ -9,6 +9,7 @@ import { Swatch } from "@/components/sections/swatch";
 import { ClearSpace, Misuse } from "@/components/sections/logo-rules";
 import { logoRules, logos, palette, scale, typefaces } from "@/content/brand";
 import { contact, site } from "@/content/site";
+import { ev } from "@/lib/analytics";
 import { pageMetadata } from "@/lib/seo";
 
 /**
@@ -79,6 +80,7 @@ export default function BrandPage() {
                       <a
                         href={logo.file}
                         download
+                        {...ev("file_download", { file: logo.file.split("/").pop() ?? logo.file, at: "brand" })}
                         className="rounded-sm font-mono text-xs text-green-600 underline-offset-4 hover:underline"
                       >
                         SVG
@@ -245,6 +247,7 @@ export default function BrandPage() {
                 Anything not covered here:{" "}
                 <a
                   href={`mailto:${contact.email}`}
+                  {...ev("email", { at: "brand" })}
                   className="rounded-sm font-mono text-green-600 underline-offset-4 hover:underline"
                 >
                   {contact.email}
@@ -272,6 +275,7 @@ export default function BrandPage() {
               </p>
               <a
                 href="/brand/tokens.json"
+                {...ev("file_download", { file: "tokens.json", at: "brand" })}
                 className="mt-6 inline-flex items-center gap-2 rounded-lg border border-ink-200 px-4 py-2.5 font-mono text-sm text-green-900 transition-colors hover:bg-green-50"
               >
                 /brand/tokens.json

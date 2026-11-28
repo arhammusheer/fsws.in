@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 
 import { contact } from "@/content/site";
+import { postServerEvent } from "@/lib/server-events";
 
 /**
  * Enquiry handler.
@@ -148,6 +149,15 @@ export async function POST(request: Request) {
       { status: 502 },
     );
   }
+
+  // Counted only once Resend has accepted it: never for the honeypot, the
+  // rate limit, a validation failure or a missing key. Flags, not values.
+  after(() =>
+    postServerEvent("enquiry_received", "/contact", {
+      has_org: Boolean(data.organisation),
+      has_phone: Boolean(data.phone),
+    }),
+  );
 
   return NextResponse.json({ ok: true });
 }

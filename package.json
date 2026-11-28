@@ -10,6 +10,7 @@
     "shot": "node scripts/shot.mjs",
     "check:design": "node scripts/check-design.mjs",
     "check": "npm run check:design && npm run lint && tsc --noEmit",
+    "check:tracking": "node scripts/check-tracking.mjs",
     "icons": "node scripts/make-icons.mjs",
     "og": "node scripts/make-og.mjs"
   },
@@ -34,6 +35,7 @@
     "axe-core": "^4.13.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.1",
+    "playwright-core": "^1.64.0",
     "sharp": "^0.35.3",
     "tailwindcss": "^4",
     "typescript": "^5"

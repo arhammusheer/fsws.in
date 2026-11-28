@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { pageMetadata } from "@/lib/seo";
+import { ev } from "@/lib/analytics";
 import Link from "next/link";
 
 import { PageHero } from "@/components/layout/page-hero";
@@ -9,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import { ProductFeature } from "@/components/sections/product-feature";
 import { productLines, products, productsIn } from "@/content/products";
+import { cta } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Products",
@@ -72,7 +74,9 @@ export default function ProductsPage() {
               the requirement and we will confirm against test rather than against a brochure.
             </p>
             <Button asChild variant="outline" size="sm" className="mt-5">
-              <Link href="/contact">Request test results</Link>
+              <Link href={cta.testResults.href} {...ev("cta_contact", { at: "products", intent: cta.testResults.intent })}>
+                {cta.testResults.label}
+              </Link>
             </Button>
           </Panel>
         </Container>
@@ -112,7 +116,9 @@ export default function ProductsPage() {
               </p>
             </div>
             <Button asChild size="lg" variant="light">
-              <Link href="/contact">Talk to us</Link>
+              <Link href={cta.primary.href} {...ev("cta_contact", { at: "products", intent: cta.primary.intent })}>
+                {cta.primary.label}
+              </Link>
             </Button>
           </div>
         </Container>

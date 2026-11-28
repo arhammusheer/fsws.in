@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { pageMetadata } from "@/lib/seo";
+import { ev } from "@/lib/analytics";
 import Link from "next/link";
 
 import { PageHero } from "@/components/layout/page-hero";
@@ -10,7 +11,7 @@ import { Panel } from "@/components/ui/panel";
 import {
   consent, notHeld, publishedCapacities, records, registrations,
 } from "@/content/credentials";
-import { contact } from "@/content/site";
+import { contact, cta } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Credentials",
@@ -129,7 +130,9 @@ export default function CredentialsPage() {
                 partners’ registrations, are provided on request and reissued on renewal or change of partner.
               </p>
               <Button asChild variant="outline" size="sm" className="mt-6">
-                <Link href="/contact">Request documents</Link>
+                <Link href={cta.documents.href} {...ev("cta_contact", { at: "credentials", intent: cta.documents.intent })}>
+                  {cta.documents.label}
+                </Link>
               </Button>
             </div>
           </div>
@@ -143,7 +146,9 @@ export default function CredentialsPage() {
               Due diligence questions are usually quicker on a call than by email. {contact.phone}.
             </p>
             <Button asChild size="lg" variant="light">
-              <Link href="/contact">Talk to us</Link>
+              <Link href={cta.primary.href} {...ev("cta_contact", { at: "credentials", intent: cta.primary.intent })}>
+                {cta.primary.label}
+              </Link>
             </Button>
           </div>
         </Container>

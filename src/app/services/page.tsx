@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { pageMetadata } from "@/lib/seo";
+import { ev } from "@/lib/analytics";
 import Link from "next/link";
 
 import { PageHero } from "@/components/layout/page-hero";
@@ -9,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import { FaqSection, faqJsonLd } from "@/components/sections/faq";
 import { faqs, services } from "@/content/services";
+import { cta } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services",
@@ -71,7 +73,9 @@ export default function ServicesPage() {
               Tell us the site, the streams and the volumes
             </h2>
             <Button asChild size="lg" variant="light">
-              <Link href="/contact">Talk to us</Link>
+              <Link href={cta.primary.href} {...ev("cta_contact", { at: "services", intent: cta.primary.intent })}>
+                {cta.primary.label}
+              </Link>
             </Button>
           </div>
         </Container>
