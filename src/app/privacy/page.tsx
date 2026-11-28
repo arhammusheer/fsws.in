@@ -8,7 +8,7 @@ import { Container, Rule, Section } from "@/components/layout/section";
 import { contact, site } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Privacy",
+  title: "Privacy policy",
   description:
     "What this site collects: the enquiry you send, and a cookie-free count of how the site is used.",
   path: "/privacy",
@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMetadata({
  * Change this page when either changes.
  */
 
-const UPDATED = "28 November 2026";
+const UPDATED = "29 November 2026";
 
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -68,6 +68,7 @@ export default function PrivacyPage() {
               items={[
                 "Your name and email address",
                 "Your organisation and phone number, if you give them",
+                "The waste stream, site location, approximate volume and when you need to start, if you choose them",
                 "Your message",
               ]}
             />
@@ -98,7 +99,7 @@ export default function PrivacyPage() {
             </p>
             <List
               items={[
-                "Sending the enquiry form, and whether it included an organisation and a phone number. Never what you typed.",
+                "Sending the enquiry form: whether it included an organisation and a phone number, and the waste stream and start time you chose from the lists. Never what you typed.",
                 "The form failing to send, and why: a missing field, too many attempts, or a fault.",
                 "Tapping a phone number or email address.",
                 "Downloading the company profile or a brand file.",
@@ -106,8 +107,8 @@ export default function PrivacyPage() {
               ]}
             />
             <p>
-              Separately, the server counts each enquiry it delivers, with the same two
-              yes or no answers, and each page fetched by a search engine or AI crawler.
+              Separately, the server counts each enquiry it delivers, with the same answers,
+              and each page fetched by a search engine or AI crawler.
             </p>
           </Block>
 

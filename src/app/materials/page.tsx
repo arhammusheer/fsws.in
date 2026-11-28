@@ -12,9 +12,9 @@ import { Panel } from "@/components/ui/panel";
 import { streams } from "@/content/streams";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Materials",
+  title: "Industrial waste streams we collect in Haridwar, and their end use",
   description:
-    "The material streams FSWS collects, how each is processed, where it ends up, and which party issues the end-use certificate.",
+    "Eight waste streams collected from industrial sites in Uttarakhand: how each is processed, where it ends up and who issues the end-use certificate.",
   path: "/materials",
 });
 

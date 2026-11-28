@@ -11,9 +11,9 @@ import { consent } from "@/content/credentials";
 import { contact, site } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About",
+  title: "Waste processing site at SIDCUL Haridwar, Uttarakhand",
   description:
-    "FirstSources Waste Solutions operates a consented waste processing facility at Haridwar, Uttarakhand, with composting, plastic processing and ash based manufacture on site.",
+    "FirstSources Waste Solutions runs a consented waste processing site at SIDCUL, Haridwar, with composting, plastic processing and ash masonry.",
   path: "/about",
 });
 

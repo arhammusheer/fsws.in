@@ -171,7 +171,7 @@ export const streams = validate(
         },
         {
           label: "End use",
-          body: "Blocks, pots, benches and boundary walls. The ash leaves the site bound into a product with a working life, rather than as fill.",
+          body: "EcoBricks masonry and paver units, and TerraPots planters. The ash leaves the site bound into a product with a working life, rather than as fill.",
         },
         {
           label: "Certification",

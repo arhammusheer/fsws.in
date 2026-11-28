@@ -14,9 +14,9 @@ import {
 import { contact, cta } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Credentials",
+  title: "UKPCB consent, registrations and end-use certificates",
   description:
-    "Registration, consent and records for FirstSources Waste Solutions. Consolidated Consent to Operate from the Uttarakhand Pollution Control Board, valid to 31 March 2030.",
+    "UKPCB Consolidated Consent to Operate (CAF ID 23387, valid to 31 March 2030), company registrations, records kept per consignment and who issues each certificate.",
   path: "/credentials",
 });
 

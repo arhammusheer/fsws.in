@@ -15,22 +15,30 @@
  *
  *   <a {...ev("call", { at: "footer", line: "primary" })}>   the click listener
  *                                                           (click-tracker.tsx) sends it
- *   track("enquiry_sent", { has_org, has_phone })          from a submit handler
+ *   track("enquiry_sent", { has_org, has_phone, stream, urgency })   from a submit handler
  *
  * Properties are fixed labels, never anything a visitor typed.
  */
 
-export type CtaAt = "header" | "mobile_nav" | "hero" | "home" | "products" | "services" | "credentials";
+import type { EnquiryStream, EnquiryUrgency } from "@/content/enquiry";
+
+export type CtaAt = "header" | "mobile_nav" | "hero" | "home" | "products" | "services" | "service_page" | "credentials";
 export type CtaIntent = "talk" | "documents" | "test_results";
+
+/** The form's stream and urgency choice: one of a fixed list, or "unset". */
+export type EnquiryChoice = {
+  stream: EnquiryStream | "unset";
+  urgency: EnquiryUrgency | "unset";
+};
 
 /** Browser events and their properties. A typo in a name or a value fails the type check. */
 export type BrowserEvents = {
   /** The enquiry form was accepted by the server. */
-  enquiry_sent: { has_org: boolean; has_phone: boolean };
+  enquiry_sent: { has_org: boolean; has_phone: boolean } & EnquiryChoice;
   /** The enquiry form was refused or could not be sent. */
   enquiry_error: { reason: "validation" | "rate_limit" | "server" | "network" };
   /** A tel: link. */
-  call: { at: "footer" | "contact"; line: "primary" | "alt" };
+  call: { at: "footer" | "contact" | "service_page"; line: "primary" | "alt" };
   /** A mailto: link. */
   email: { at: "footer" | "contact" | "form" | "brand" };
   /** The company profile PDF or a brand file. `file`: its name. */
@@ -42,7 +50,7 @@ export type BrowserEvents = {
 /** Server events, sent to the FSWS (server events) website (lib/server-events.ts). */
 export type ServerEvents = {
   /** An enquiry was delivered to help@fsws.in. */
-  enquiry_received: { has_org: boolean; has_phone: boolean };
+  enquiry_received: { has_org: boolean; has_phone: boolean } & EnquiryChoice;
   /** An AI crawler, assistant or search engine fetched a page (src/proxy.ts). */
   ai_fetch: { bot: string; operator: string; kind: string; path: string; signed: "yes" | "no"; country: string };
 };

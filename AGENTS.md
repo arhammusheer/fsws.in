@@ -33,13 +33,13 @@ How it fits together:
 
 | Event | Sent from | Properties |
 |---|---|---|
-| `enquiry_sent` | enquiry form, accepted | `has_org`, `has_phone` (booleans) |
+| `enquiry_sent` | enquiry form, accepted | `has_org`, `has_phone` (booleans); `stream`, `urgency` (the select value from `src/content/enquiry.ts`, or `unset`) |
 | `enquiry_error` | enquiry form, refused | `reason`: validation, rate_limit, server, network |
-| `call` | tel: links | `at`: footer, contact; `line`: primary, alt |
+| `call` | tel: links | `at`: footer, contact, service_page; `line`: primary, alt |
 | `email` | mailto: links | `at`: footer, contact, form, brand |
 | `file_download` | company profile PDF, brand logos, `/brand/tokens.json` | `file`, `at`: footer, brand |
-| `cta_contact` | links to /contact | `at`: header, mobile_nav, hero, home, products, services, credentials; `intent`: talk, documents, test_results |
-| `enquiry_received` | server, after Resend accepts an enquiry | `has_org`, `has_phone` |
+| `cta_contact` | links to /contact | `at`: header, mobile_nav, hero, home, products, services, service_page, credentials; `intent`: talk, documents, test_results |
+| `enquiry_received` | server, after Resend accepts an enquiry | `has_org`, `has_phone`, `stream`, `urgency` |
 | `ai_fetch` | server, `src/proxy.ts`, crawler user agents | `bot`, `operator`, `kind`, `path`, `signed`, `country` |
 
 An unlabelled tel:, mailto: or file link still sends `call`, `email` or `file_download`, without `at`. Update `src/app/privacy/page.tsx` when the list changes.

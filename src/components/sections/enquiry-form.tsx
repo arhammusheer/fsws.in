@@ -1,22 +1,66 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Panel } from "@/components/ui/panel";
 import { contact } from "@/content/site";
+import {
+  enquiryLocations, enquiryStreams, enquiryUrgencies, enquiryVolumes,
+  type EnquiryStream, type EnquiryUrgency,
+} from "@/content/enquiry";
 import { ev, track } from "@/lib/analytics";
 
 type Status = "idle" | "sending" | "sent" | "error";
+
+/** A select value from the fixed list, or "unset": never anything else goes to analytics. */
+function fixed<V extends string>(list: readonly { value: V }[], value: unknown): V | "unset" {
+  return list.find((o) => o.value === value)?.value ?? "unset";
+}
+
+function Choice({
+  id,
+  label,
+  options,
+  selectRef,
+}: {
+  id: string;
+  label: string;
+  options: readonly { value: string; label: string }[];
+  selectRef?: React.Ref<HTMLSelectElement>;
+}) {
+  return (
+    <div>
+      <Label htmlFor={id}>{label}</Label>
+      <NativeSelect id={id} name={id} defaultValue="" className="mt-2" ref={selectRef}>
+        <option value="">Choose</option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>{o.label}</option>
+        ))}
+      </NativeSelect>
+    </div>
+  );
+}
 
 /* Flat, like every other non-button surface. */
 
 export function EnquiryForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
+  const streamRef = useRef<HTMLSelectElement>(null);
+
+  // A service page links here as /contact?stream=boiler_ash, so the stream
+  // arrives chosen. Set on the element, not in state: nothing re-renders and
+  // nothing is sent.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("stream");
+    const select = streamRef.current;
+    if (select && fixed(enquiryStreams, wanted) !== "unset") select.value = wanted as EnquiryStream;
+  }, []);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -50,7 +94,14 @@ export function EnquiryForm() {
       setStatus("error");
       return;
     }
-    if (human) track("enquiry_sent", { has_org: filled("organisation"), has_phone: filled("phone") });
+    if (human) {
+      track("enquiry_sent", {
+        has_org: filled("organisation"),
+        has_phone: filled("phone"),
+        stream: fixed(enquiryStreams, payload.stream),
+        urgency: fixed<EnquiryUrgency>(enquiryUrgencies, payload.urgency),
+      });
+    }
     setStatus("sent");
   }
 
@@ -61,7 +112,10 @@ export function EnquiryForm() {
         <p className="mt-2 text-sm text-ink-600">
           We will come back with the routes each stream would take and the
           certificate you would receive for each. If it is urgent, call{" "}
-          {contact.phone}.
+          <a href={contact.phoneHref} {...ev("call", { at: "contact", line: "primary" })} className="rounded-sm font-medium text-green-600 underline">
+            {contact.phone}
+          </a>
+          .
         </p>
       </Panel>
     );
@@ -101,11 +155,25 @@ export function EnquiryForm() {
         </div>
       </div>
 
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Choice id="stream" label="Waste stream" options={enquiryStreams} selectRef={streamRef} />
+        <Choice id="location" label="Site location" options={enquiryLocations} />
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Choice id="volume" label="Approximate volume" options={enquiryVolumes} />
+        <Choice id="urgency" label="When you need to start" options={enquiryUrgencies} />
+      </div>
+
       <div>
-        <Label htmlFor="message">
-          The site, the streams and rough volumes
-        </Label>
-        <Textarea id="message" name="message" rows={6} required className="mt-2 resize-y" />
+        <Label htmlFor="message">Site and details</Label>
+        <Textarea
+          id="message"
+          name="message"
+          rows={5}
+          placeholder="Site address, what the material is, how it is stored"
+          className="mt-2 resize-y"
+        />
       </div>
 
       {error ? (

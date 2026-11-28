@@ -6,14 +6,14 @@ import { PageHero } from "@/components/layout/page-hero";
 import { EnquiryForm } from "@/components/sections/enquiry-form";
 import { Container, Label, Section } from "@/components/layout/section";
 import { Panel } from "@/components/ui/panel";
-import { contact } from "@/content/site";
+import { contact, exclusion } from "@/content/site";
 import { consent, registrations } from "@/content/credentials";
 import { ev } from "@/lib/analytics";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact",
+  title: "Get a quote for waste collection or scrap, SIDCUL Haridwar",
   description:
-    "Tell us the site, the streams and the volumes. We will come back with the route each stream would take and the certificate you would receive.",
+    "Ask for a quote for boiler ash, ETP sludge, canteen and garden waste or scrap at your site in Haridwar or Uttarakhand. Call +91 90688 55443.",
   path: "/contact",
 });
 
@@ -44,8 +44,15 @@ export default function ContactPage() {
               </Panel>
 
               <Panel tone="plain" radius="xl" className="p-6">
-                <Label>Facility</Label>
-                <p className="mt-4 text-sm text-ink-600">{contact.address}</p>
+                <Label>Registered office</Label>
+                <address className="mt-4 text-sm text-ink-900 not-italic">
+                  {contact.registeredOffice}
+                </address>
+              </Panel>
+
+              <Panel tone="plain" radius="xl" className="p-6">
+                <Label>Not accepted</Label>
+                <p className="mt-4 text-sm text-ink-900">{exclusion}</p>
               </Panel>
 
               <Panel tone="plain" radius="xl" className="p-6">
