@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
  * cannot drift out of step with the prose:
  *
  *   node 1  collection at Haridwar, always FSWS, always filled
- *   node 2  the processor. Filled where FSWS performs the recovery under its
- *           own consent, hollow where a registered third party does and
+ *   node 2  the processor. Filled where FSWS performs the recovery at
+ *           Haridwar, hollow where a registered third party does and
  *           therefore holds the licence and issues the certificate
  *   node 3  the end use
  *
@@ -161,7 +161,7 @@ export function RoutingMap({ streams }: { streams: readonly Stream[] }) {
             aria-hidden="true"
             className="size-2.5 rounded-full border border-green-600 bg-green-600"
           />
-          Processed by FSWS under its own consent
+          Processed by FSWS at Haridwar
         </li>
         <li className="flex items-center gap-2.5">
           <span

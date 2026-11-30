@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Analytics
 
-Umami, cookie-free, after the group Web Tracking Standard (Group Wiki, `00 Group/11 Web Tracking Standard.md`). No consent prompt, recorder or Google Analytics.
+Umami, cookie-free, after the group Web Tracking Standard (Group Wiki, `00 Group/11 Web Tracking Standard.md`). No consent prompt: none is required in India before the DPDP Act's duties start on 13 May 2027. No session recorder or Google tag is installed today; Google's tag and ad tags may be added when needed, named in the privacy notice (`src/app/privacy/page.tsx`).
 
 Two rules:
 
@@ -35,7 +35,7 @@ How it fits together:
 |---|---|---|
 | `enquiry_sent` | enquiry form, accepted | `has_org`, `has_phone` (booleans); `stream`, `urgency` (the select value from `src/content/enquiry.ts`, or `unset`) |
 | `enquiry_error` | enquiry form, refused | `reason`: validation, rate_limit, server, network |
-| `call` | tel: links | `at`: footer, contact, service_page; `line`: primary, alt |
+| `call` | tel: links | `at`: footer, contact, service_page, credentials; `line`: primary, alt |
 | `email` | mailto: links | `at`: footer, contact, form, brand |
 | `file_download` | company profile PDF, brand logos, `/brand/tokens.json` | `file`, `at`: footer, brand |
 | `cta_contact` | links to /contact | `at`: header, mobile_nav, hero, home, products, services, service_page, credentials; `intent`: talk, documents, test_results |

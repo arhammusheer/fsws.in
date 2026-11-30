@@ -15,7 +15,7 @@ import { cta } from "@/content/site";
 export const metadata: Metadata = pageMetadata({
   title: "Fly ash bricks, planters, compost and cattle feed from Haridwar",
   description:
-    "EcoBricks and TerraPots pressed from boiler and fly ash, TerraVita compost and cattle feed, made at our consented works at SIDCUL, Haridwar.",
+    "EcoBricks and TerraPots pressed from boiler and fly ash, TerraVita compost and cattle feed, made at our works at SIDCUL, Haridwar.",
   path: "/products",
 });
 
@@ -45,7 +45,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="Products"
         title="What the material becomes"
-        lede="Two streams do not leave Haridwar as waste at all. Ash is pressed into masonry, green waste is composted. Both are consented processes, and both are why the end use can be named rather than estimated."
+        lede="Two streams do not leave Haridwar as waste at all. Ash is pressed into masonry, green waste is composted. That is why the end use can be named rather than estimated."
       />
 
       {/* ══ ash line ══════════════════════════════════════════════ */}

@@ -24,7 +24,7 @@ export default function MaterialsPage() {
       <PageHero
         eyebrow="Materials"
         title="Eight streams, and a named destination for each"
-        lede="Where the work happens at Haridwar under our own consent, we issue the certificate. Where a mill or a registered recycler performs the recovery, they issue it and we forward it unaltered."
+        lede="Where the work happens at our Haridwar site, we issue the certificate. Where a mill or a registered recycler performs the recovery, they issue it and we forward it unaltered."
       />
 
       <Section ground="tint">

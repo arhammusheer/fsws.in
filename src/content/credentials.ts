@@ -108,7 +108,7 @@ export const notHeld = [
   },
   {
     activity: "E-waste and battery recycling",
-    note: "Performed by authorised recyclers, who issue the certificate. FSWS collects, grades and transfers under traceable custody.",
+    note: "Performed by authorised recyclers, who issue the certificate. FSWS arranges the routing to them.",
   },
   {
     activity: "Paper repulping",

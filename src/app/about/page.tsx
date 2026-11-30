@@ -13,7 +13,7 @@ import { contact, site } from "@/content/site";
 export const metadata: Metadata = pageMetadata({
   title: "Waste processing site at SIDCUL Haridwar, Uttarakhand",
   description:
-    "FirstSources Waste Solutions runs a consented waste processing site at SIDCUL, Haridwar, with composting, plastic processing and ash masonry.",
+    "FirstSources Waste Solutions runs a waste processing site at SIDCUL, Haridwar: composting and plastic processing under a UKPCB consent, and ash masonry.",
   path: "/about",
 });
 
@@ -30,7 +30,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="A processing site, not a transfer station"
-        lede={`Incorporated in ${site.founded} and operating from Haridwar, Uttarakhand. Composting and ash based manufacture happen on our own site under our own consent, which is what lets us name an end use rather than estimate one.`}
+        lede={`Incorporated in ${site.founded} and operating from Haridwar, Uttarakhand. Composting and ash masonry happen on our own site, which is what lets us name an end use rather than estimate one.`}
       />
 
       <Section ground="tint">
@@ -39,10 +39,10 @@ export default function AboutPage() {
             <SectionHeader eyebrow="The facility" title="Haridwar, Uttarakhand" as="h2" />
             <div>
               <p className="max-w-[62ch] text-lg text-ink-900">
-                The site at {contact.address} runs three consented processes: composting, compacting
-                and grinding of plastic waste, and ash based manufacture. Material we cannot process
-                ourselves is sorted, baled and moved to a named mill or registered recycler, and
-                their certificate comes back to the client.
+                The site at {contact.address} is consented for composting, and for compacting and
+                grinding of plastic waste. Ash is pressed into blocks and bricks on the same site.
+                Material we cannot process ourselves is sorted, baled and moved to a named mill or
+                registered recycler, and their certificate comes back to the client.
               </p>
               <p className="mt-5 max-w-[62ch] text-ink-600">
                 The consent runs to {consent.validTo} under the {consent.authority}. Records are

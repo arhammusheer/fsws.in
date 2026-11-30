@@ -230,10 +230,10 @@ export default function BrandPage() {
             <Panel tone="plain" radius="xl" className="p-6 lg:p-8">
               <Label>Trademark</Label>
               <h2 className="mt-4 text-xl font-extrabold tracking-[-0.015em] text-green-900">
-                The mark is registered
+                Use of the mark
               </h2>
               <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink-600">
-                The FSWS mark is a registered trademark of {site.legalName}. It is
+                The FSWS mark is a trademark of {site.legalName}. It is
                 published here so that partners, clients and contractors can reproduce it
                 correctly, and for no other purpose.
               </p>

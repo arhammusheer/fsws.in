@@ -24,7 +24,7 @@ export const services = validate(
       summary:
         "A certificate for every consignment, from the party that performed the recovery, tied back to the weights recorded at your gate.",
       points: [
-        "Certificates issued by FSWS where the processing happens at Haridwar under its own consent",
+        "Certificates issued by FSWS where the processing happens at its Haridwar site",
         "Certificates issued by the mill or registered recycler where they perform the work, forwarded unaltered",
         "Each one referenced to the consignment and its weighments",
       ],
@@ -46,11 +46,11 @@ export const services = validate(
       index: "04",
       title: "Electronic equipment and batteries",
       summary:
-        "A single window for IT hardware, electronics and used batteries, graded for reuse and otherwise transferred to authorised recyclers.",
+        "A single window for IT hardware, electronics and used batteries, routed to registered recyclers and refurbishers.",
       points: [
-        "Assets tracked from pickup to final disposition",
-        "Repair, upgrade and spares harvesting where equipment has life left",
-        "Transfer to authorised recyclers, whose certificates are forwarded to you",
+        "Each item tracked to the registered party that receives it",
+        "Equipment with life left routed to a registered refurbisher",
+        "Everything else to a registered recycler, whose certificate is forwarded to you",
       ],
     },
     {
@@ -271,7 +271,7 @@ export const faqs = validate(
     {
       question: "Who issues the end-use certificate?",
       answer:
-        "Whichever party performs the recovery. Where the processing happens at Haridwar under the FSWS consent, FSWS issues it. Where a paper mill or a registered recycler does the work, they issue it and FSWS forwards it unaltered with the consignment reference attached.",
+        "Whichever party performs the recovery. Where the processing happens at the FSWS site in Haridwar, FSWS issues it. Where a paper mill or a registered recycler does the work, they issue it and FSWS forwards it unaltered with the consignment reference attached.",
     },
     {
       question: "Does FSWS hold a plastic waste recycling registration?",

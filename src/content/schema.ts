@@ -5,23 +5,47 @@ import { z } from "zod";
  * module load, so a missing field or a typo fails `next build` rather than
  * reaching production.
  *
- * Copy rules enforced by `prose` below, carried from the print work:
- *   - no em dashes
- *   - none of the claims brand.fsws.in prohibits
+ * Copy rules checked by `prose` below, carried from the print work:
+ *   - no em dashes, and none of the claims brand.fsws.in prohibits: these fail
+ *     the build (BANNED)
+ *   - unevidenced superlatives, and a title or meta description too long for
+ *     a results page: these print a warning and the build goes on (WARN)
  * Numbers that appear in copy must be traceable to a document. The authorised
  * capacities in credentials.ts come from the UKPCB consent; nothing else on the
  * site may state a tonnage.
  */
 
+/** Fail the build. Greenwashing claims are a real risk for a waste company. */
 const BANNED = [
   { pattern: /—/, why: "em dash: use a comma, colon or full stop" },
   { pattern: /\bzero waste\b/i, why: "prohibited claim (brand.fsws.in)" },
   { pattern: /\b100\s*%\s*eco/i, why: "prohibited claim (brand.fsws.in)" },
-  { pattern: /\bleading provider\b/i, why: "unevidenced superlative" },
   { pattern: /\beco-friendly\b/i, why: "unevidenced claim" },
+] as const;
+
+/** Print a warning; the build goes on. */
+const WARN = [
+  { pattern: /\bleading provider\b/i, why: "unevidenced superlative" },
   { pattern: /\bworld[- ]class\b/i, why: "unevidenced superlative" },
   { pattern: /\bbest[- ]in[- ]class\b/i, why: "unevidenced superlative" },
 ] as const;
+
+const warned = new Set<string>();
+
+/**
+ * Prints a content warning once per process, on the server only: in `next
+ * dev` and during `next build`, not in the browser (some content reaches
+ * client components) and not at request time in production.
+ */
+function warn(message: string) {
+  if (typeof window !== "undefined") return;
+  if (process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") return;
+  if (warned.has(message)) return;
+  warned.add(message);
+  console.warn(`[content] warning: ${message}`);
+}
+
+const quote = (value: string) => JSON.stringify(value.slice(0, 60));
 
 /** A string of user-facing copy, checked against the brand's banned language. */
 export const prose = z.string().superRefine((value, ctx) => {
@@ -29,11 +53,19 @@ export const prose = z.string().superRefine((value, ctx) => {
     if (pattern.test(value)) {
       ctx.addIssue({
         code: "custom",
-        message: `Banned copy in ${JSON.stringify(value.slice(0, 60))}: ${why}`,
+        message: `Banned copy in ${quote(value)}: ${why}`,
       });
     }
   }
+  for (const { pattern, why } of WARN) {
+    if (pattern.test(value)) warn(`${quote(value)}: ${why}`);
+  }
 });
+
+/** Copy that should stay under `max` characters to show whole in search results. Over it warns, never fails. */
+const fits = (max: number, what: string) => (value: string) => {
+  if (value.length > max) warn(`${what} over ${max} characters (${value.length}): ${quote(value)}`);
+};
 
 export const detailSchema = z.object({
   label: z.string(),
@@ -90,8 +122,8 @@ export const offerSchema = z.object({
   /** Short name for links and navigation. */
   name: z.string(),
   /** The page's <title>, in the words a buyer searches with: service, place. */
-  title: z.string().max(80),
-  description: prose.refine((v) => v.length <= 170, "meta description over 170 characters"),
+  title: z.string().superRefine(fits(80, "title")),
+  description: prose.superRefine(fits(170, "meta description")),
   heading: prose,
   lede: prose,
   /** One line for the cards on the homepage and /services. */

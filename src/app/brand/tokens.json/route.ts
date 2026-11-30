@@ -78,9 +78,8 @@ export function GET() {
           use: l.use,
         })),
         trademark: {
-          status: "Registered",
           notice:
-            `The FSWS mark is a registered trademark of ${site.legalName}. ` +
+            `The FSWS mark is a trademark of ${site.legalName}. ` +
             "It is published here so that partners, clients and contractors can " +
             "reproduce it correctly, and for no other purpose. It may be used to " +
             "refer to the company or to identify it as a supplier or customer. It " +

@@ -68,8 +68,20 @@ export function EnquiryForm() {
     setError(null);
     const payload = Object.fromEntries(new FormData(event.currentTarget).entries());
     const filled = (name: string) => typeof payload[name] === "string" && payload[name].trim() !== "";
-    // A filled honeypot is accepted by the server but is not a person.
+    // A filled honeypot is delivered flagged, but is most likely not a person.
     const human = !filled("website");
+    // The server's rules, checked here first: a name, and an email or a phone.
+    const missing = !filled("name")
+      ? "Tell us your name"
+      : !filled("email") && !filled("phone")
+        ? "Give an email or a phone number"
+        : null;
+    if (missing) {
+      if (human) track("enquiry_error", { reason: "validation" });
+      setError(missing);
+      setStatus("error");
+      return;
+    }
     let response: Response;
     try {
       response = await fetch("/api/enquiry", {
@@ -79,7 +91,7 @@ export function EnquiryForm() {
       });
     } catch {
       if (human) track("enquiry_error", { reason: "network" });
-      setError(`Could not send. Please email ${contact.email}.`);
+      setError(`Could not send. Please call ${contact.phone} or email ${contact.email}.`);
       setStatus("error");
       return;
     }
@@ -90,7 +102,7 @@ export function EnquiryForm() {
           reason: response.status === 400 ? "validation" : response.status === 429 ? "rate_limit" : "server",
         });
       }
-      setError(result.error ?? `Could not send. Please email ${contact.email}.`);
+      setError(result.error ?? `Could not send. Please call ${contact.phone} or email ${contact.email}.`);
       setStatus("error");
       return;
     }
@@ -147,11 +159,11 @@ export function EnquiryForm() {
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" required className="mt-2" />
+          <Input id="email" name="email" type="email" autoComplete="email" className="mt-2" />
         </div>
         <div>
           <Label htmlFor="phone">Phone</Label>
-          <Input id="phone" name="phone" type="tel" className="mt-2" />
+          <Input id="phone" name="phone" type="tel" autoComplete="tel" className="mt-2" />
         </div>
       </div>
 

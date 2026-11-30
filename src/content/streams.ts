@@ -5,8 +5,9 @@ import { streamSchema, validate } from "./schema";
  * The material streams FSWS collects, and where each one ends up.
  *
  * `processedBy` is the load-bearing field. Where it is "fsws" the work happens
- * at Haridwar under the company's own consent and FSWS issues the end-use
- * certificate. Where it is "external" a registered third party performs the
+ * at the Haridwar site and FSWS issues the end-use certificate. Only
+ * composting and plastic compacting and grinding are on the consent
+ * (credentials.ts); never tie ash masonry to it. Where it is "external" a registered third party performs the
  * recovery, holds the licence, and issues the certificate, which FSWS forwards
  * unaltered. That distinction is the whole argument of the site, so it is data
  * rather than prose and the routing map renders straight from it.
@@ -184,24 +185,24 @@ export const streams = validate(
       index: "07",
       name: "Electronic equipment",
       summary:
-        "IT hardware, electronics and small appliances, graded for reuse or passed to an authorised recycler.",
-      processing: "Sorted, graded, tested; refurbished where viable",
-      endUse: "Returned to service, or metals recovered by an authorised recycler",
+        "IT hardware, electronics and small appliances, routed to a registered recycler or refurbisher.",
+      processing: "Routed to a registered recycler or refurbisher",
+      endUse: "Refurbished, or metals recovered, by the registered party",
       processedBy: "external",
-      certifier: "Authorised e-waste recycler",
+      certifier: "Registered e-waste recycler or refurbisher",
       reprocessed: true,
       detail: [
         {
-          label: "Processing",
-          body: "Devices, components and accessories are sorted into defined categories with visual grading and basic testing. Where equipment can be repaired, upgraded or harvested for spares, its working life is extended and it does not enter the waste stream at all.",
+          label: "Routing",
+          body: "FSWS arranges for devices, components and accessories to go to a recycler or refurbisher registered under the E-Waste (Management) Rules, 2022.",
         },
         {
           label: "End use",
-          body: "Non-reusable fractions are routed to authorised e-waste recyclers for recovery of metals and other materials.",
+          body: "Equipment with working life left is refurbished by the registered refurbisher. The rest goes to the registered recycler for recovery of metals and other materials.",
         },
         {
           label: "Certification",
-          body: "E-waste recycling requires an authorisation FSWS does not hold. The authorised recycler performs the recovery and issues the certificate, which FSWS forwards unaltered.",
+          body: "E-waste recycling and refurbishment require a registration FSWS does not hold. The registered party does the work and issues the certificate, which FSWS forwards unaltered.",
         },
       ],
     },
@@ -210,24 +211,24 @@ export const streams = validate(
       index: "08",
       name: "Used batteries",
       summary:
-        "Batteries from UPS systems, emergency lighting and handheld equipment, collected and transferred under traceable custody.",
-      processing: "Collected, stored and transferred under traceable custody",
-      endUse: "Materials recovered by an authorised recycler",
+        "Batteries from UPS systems, emergency lighting and handheld equipment, routed to a registered recycler or refurbisher.",
+      processing: "Routed to a registered recycler or refurbisher",
+      endUse: "Refurbished, or materials recovered, by the registered party",
       processedBy: "external",
-      certifier: "Authorised recycler",
+      certifier: "Registered battery recycler or refurbisher",
       reprocessed: true,
       detail: [
         {
-          label: "Processing",
-          body: "Used batteries need careful handling and traceable disposal. FSWS coordinates collection, safe storage and transfer to an authorised downstream partner as a single window service.",
+          label: "Routing",
+          body: "FSWS arranges for used batteries to go to a recycler or refurbisher registered under the Battery Waste Management Rules, 2022, as a single window service.",
         },
         {
           label: "End use",
-          body: "Recovery of lead, plastics and other materials at the authorised recycler.",
+          body: "Recovery of metals, plastics and other materials at the registered recycler, or further use after refurbishment by the registered refurbisher.",
         },
         {
           label: "Certification",
-          body: "Battery recycling is a licensed activity FSWS does not perform. The authorised recycler issues the certificate, which FSWS forwards unaltered.",
+          body: "Battery recycling and refurbishment require a registration FSWS does not hold. The registered party does the work and issues the certificate, which FSWS forwards unaltered.",
         },
       ],
     },

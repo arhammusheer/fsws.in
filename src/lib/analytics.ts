@@ -38,7 +38,7 @@ export type BrowserEvents = {
   /** The enquiry form was refused or could not be sent. */
   enquiry_error: { reason: "validation" | "rate_limit" | "server" | "network" };
   /** A tel: link. */
-  call: { at: "footer" | "contact" | "service_page"; line: "primary" | "alt" };
+  call: { at: "footer" | "contact" | "service_page" | "credentials"; line: "primary" | "alt" };
   /** A mailto: link. */
   email: { at: "footer" | "contact" | "form" | "brand" };
   /** The company profile PDF or a brand file. `file`: its name. */

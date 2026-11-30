@@ -66,7 +66,7 @@ export default async function StreamPage({ params }: PageProps<"/materials/[slug
                   <dd className="mt-1.5 font-medium text-green-900">{stream.certifier}</dd>
                   <dd className="mt-2 text-sm text-ink-600">
                     {inHouse
-                      ? "The work is carried out at our facility under our own consent, so we issue the certificate directly."
+                      ? "The work is carried out at our facility, so we issue the certificate directly."
                       : "The licence sits with the processor, so they issue the certificate and we forward it unaltered."}
                   </dd>
                 </div>
