@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMetadata({
  * Change this page when either changes.
  */
 
-const UPDATED = "29 November 2026";
+const UPDATED = "30 November 2026";
 
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -66,19 +66,34 @@ export default function PrivacyPage() {
             <p>The enquiry form asks for:</p>
             <List
               items={[
-                "Your name and email address",
-                "Your organisation and phone number, if you give them",
+                "Your name",
+                "Your email address or phone number, or both",
+                "Your organisation, if you give it",
                 "The waste stream, site location, approximate volume and when you need to start, if you choose them",
-                "Your message",
+                "Your message, if you write one",
               ]}
             />
             <p>
               It reaches us as an email to {contact.email}, sent through Resend, an email
-              delivery service. We use it only to reply to you. The site keeps no copy.
+              delivery service. This site keeps no copy. We use it to reply to you, quote,
+              follow up and keep business records.
             </p>
             <p>
-              To stop the form being sent repeatedly, your IP address is held briefly in the
-              server’s memory. It is not written to storage.
+              To stop the form being sent repeatedly, this site holds your IP address briefly
+              in memory and does not store it. Our hosting providers keep their own request
+              logs.
+            </p>
+          </Block>
+
+          <Rule />
+
+          <Block id="security" title="Security">
+            <p>
+              We follow reasonable security practices and procedures for what you send, as
+              the Information Technology (Reasonable Security Practices and Procedures and
+              Sensitive Personal Data or Information) Rules, 2011 require. The site and the
+              form are served only over HTTPS, the enquiry goes to Resend over HTTPS, and this
+              site stores nothing from it.
             </p>
           </Block>
 

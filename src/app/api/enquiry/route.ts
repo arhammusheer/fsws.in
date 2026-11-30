@@ -10,12 +10,14 @@ import { postServerEvent } from "@/lib/server-events";
 /**
  * Enquiry handler.
  *
- * Delivery goes through Resend when RESEND_API_KEY is set. Without it the
- * route still validates and returns success, and logs the enquiry, so the form
- * is never broken in a preview or local environment. That is deliberate: a
- * contact form that 500s because an env var is missing is worse than one that
- * queues to the log while the key is being provisioned.
+ * Delivery goes through Resend, to help@fsws.in; the site keeps no copy.
+ * Without RESEND_API_KEY the route refuses with a 503 that gives the phone and
+ * email, so a visitor is never told an enquiry reached us when nobody will
+ * read it. The log names the env problem, never the enquiry's contents.
  */
+
+/** Every refusal that is not the visitor's mistake ends with another way in. */
+const reachUs = `Please call ${contact.phone} or email ${contact.email}.`;
 
 /** An optional select: one of the listed values, or left blank. */
 const choice = <T extends readonly { value: string }[]>(list: T) =>
@@ -23,10 +25,10 @@ const choice = <T extends readonly { value: string }[]>(list: T) =>
 
 const enquirySchema = z
   .object({
-    name: z.string().min(1, "Tell us your name").max(120),
+    name: z.string().trim().min(1, "Tell us your name").max(120),
     organisation: z.string().max(160).optional().or(z.literal("")),
-    email: z.email("That email address does not look right").max(180),
-    phone: z.string().max(40).optional().or(z.literal("")),
+    email: z.email("That email address does not look right").max(180).optional().or(z.literal("")),
+    phone: z.string().trim().max(40).optional().or(z.literal("")),
     stream: choice(enquiryStreams),
     location: choice(enquiryLocations),
     volume: choice(enquiryVolumes),
@@ -34,14 +36,14 @@ const enquirySchema = z
     message: z.string().max(4000).optional().or(z.literal("")),
     /** Honeypot. Accepts anything on purpose: rejecting it in the schema returns
      *  a validation error that tells a bot the field is a trap. It is inspected
-     *  after parsing instead, and a filled one is accepted silently. */
+     *  after parsing instead, and a filled one is delivered flagged, since a
+     *  password manager can fill it for a real person. */
     website: z.string().max(200).optional(),
   })
-  // The stream select can stand in for the message; with neither there is
-  // nothing to reply to.
-  .refine((d) => Boolean(d.stream) || (d.message?.trim().length ?? 0) >= 10, {
-    message: "Choose the waste stream, or tell us a little more in the message",
-    path: ["message"],
+  // Something to reply to: an email or a phone number, either will do.
+  .refine((d) => Boolean(d.email) || Boolean(d.phone), {
+    message: "Give an email or a phone number",
+    path: ["email"],
   });
 
 /** Crude in-memory rate limit. Enough to stop a script hammering the form;
@@ -69,7 +71,7 @@ export async function POST(request: Request) {
 
   if (rateLimited(ip)) {
     return NextResponse.json(
-      { ok: false, error: "Too many enquiries. Please try again shortly." },
+      { ok: false, error: `Too many enquiries. ${reachUs}` },
       { status: 429 },
     );
   }
@@ -97,16 +99,17 @@ export async function POST(request: Request) {
 
   const data = parsed.data;
 
-  // Honeypot filled: accept silently so the bot does not learn anything.
-  if (data.website) {
-    return NextResponse.json({ ok: true });
-  }
+  // Honeypot filled: most likely a bot, but a password manager can fill it for
+  // a real person, so it is delivered with a flag rather than dropped. The
+  // response is the same either way, so a bot learns nothing.
+  const flagged = Boolean(data.website?.trim());
+  if (flagged) console.warn("[enquiry] honeypot field filled: delivering flagged as possible spam");
 
   const stream = labelOf(enquiryStreams, data.stream);
   const body = [
     `Name: ${data.name}`,
     data.organisation ? `Organisation: ${data.organisation}` : null,
-    `Email: ${data.email}`,
+    data.email ? `Email: ${data.email}` : null,
     data.phone ? `Phone: ${data.phone}` : null,
     `Waste stream: ${stream ?? "not given"}`,
     `Site location: ${labelOf(enquiryLocations, data.location) ?? "not given"}`,
@@ -126,14 +129,19 @@ export async function POST(request: Request) {
     // predates it and still carries the old snapshot, or it was saved empty.
     // VERCEL_ENV names the environment actually executing, which is what
     // catches a key scoped to Preview while Production is the one being read.
+    // Nothing from the enquiry is logged: the visitor is told to call or
+    // email instead, so it is not lost, and the log holds no personal data.
     const declared = "RESEND_API_KEY" in process.env;
-    console.info(
-      `[enquiry] RESEND_API_KEY ${declared ? "declared but empty" : "not present"}` +
+    console.error(
+      `[enquiry] NOT DELIVERED: RESEND_API_KEY ${declared ? "declared but empty" : "not present"}` +
         ` in env=${process.env.VERCEL_ENV ?? "local"}` +
         ` deployment=${process.env.VERCEL_DEPLOYMENT_ID ?? "n/a"}` +
-        `. Logging the enquiry instead:\n${body}`,
+        `. The visitor was refused with a 503 and told to call or email.`,
     );
-    return NextResponse.json({ ok: true });
+    return NextResponse.json(
+      { ok: false, error: `Could not send just now. ${reachUs}` },
+      { status: 503 },
+    );
   }
 
   try {
@@ -146,8 +154,8 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         from: process.env.ENQUIRY_FROM ?? "site@fsws.in",
         to: [contact.email],
-        reply_to: data.email,
-        subject: `Enquiry from ${data.name}${data.organisation ? `, ${data.organisation}` : ""}${stream ? `: ${stream}` : ""}`,
+        ...(data.email ? { reply_to: data.email } : {}),
+        subject: `${flagged ? "[possible spam] " : ""}Enquiry from ${data.name}${data.organisation ? `, ${data.organisation}` : ""}${stream ? `: ${stream}` : ""}`,
         text: body,
       }),
     });
@@ -157,7 +165,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           ok: false,
-          error: `Could not send just now. Please email ${contact.email}.`,
+          error: `Could not send just now. ${reachUs}`,
         },
         { status: 502 },
       );
@@ -167,23 +175,25 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        error: `Could not send just now. Please email ${contact.email}.`,
+        error: `Could not send just now. ${reachUs}`,
       },
       { status: 502 },
     );
   }
 
-  // Counted only once Resend has accepted it: never for the honeypot, the
-  // rate limit, a validation failure or a missing key. Flags and the fixed
-  // select values, never anything typed.
-  after(() =>
-    postServerEvent("enquiry_received", "/contact", {
-      has_org: Boolean(data.organisation),
-      has_phone: Boolean(data.phone),
-      stream: data.stream || "unset",
-      urgency: data.urgency || "unset",
-    }),
-  );
+  // Counted only once Resend has accepted it: never for a flagged honeypot,
+  // the rate limit, a validation failure or a missing key. Flags and the
+  // fixed select values, never anything typed.
+  if (!flagged) {
+    after(() =>
+      postServerEvent("enquiry_received", "/contact", {
+        has_org: Boolean(data.organisation),
+        has_phone: Boolean(data.phone),
+        stream: data.stream || "unset",
+        urgency: data.urgency || "unset",
+      }),
+    );
+  }
 
   return NextResponse.json({ ok: true });
 }

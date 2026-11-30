@@ -143,7 +143,15 @@ export default function CredentialsPage() {
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-8">
             <p className="max-w-[42ch] text-lg text-green-200">
-              Due diligence questions are usually quicker on a call than by email. {contact.phone}.
+              Due diligence questions are usually quicker on a call than by email.{" "}
+              <a
+                href={contact.phoneHref}
+                {...ev("call", { at: "credentials", line: "primary" })}
+                className="rounded-sm whitespace-nowrap text-white underline underline-offset-4 transition-colors hover:text-green-200"
+              >
+                {contact.phone}
+              </a>
+              .
             </p>
             <Button asChild size="lg" variant="light">
               <Link href={cta.primary.href} {...ev("cta_contact", { at: "credentials", intent: cta.primary.intent })}>

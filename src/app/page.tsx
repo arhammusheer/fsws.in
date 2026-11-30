@@ -65,7 +65,7 @@ export default function Home() {
           <SectionHeader
             eyebrow="Output"
             title="What the material becomes"
-            lede="Two streams do not leave Haridwar as waste at all. Ash is pressed into masonry, green waste is composted. Both are consented processes, and both are why the end use can be named rather than estimated."
+            lede="Two streams do not leave Haridwar as waste at all. Ash is pressed into masonry, green waste is composted. That is why the end use can be named rather than estimated."
           />
           <Button asChild variant="outline" size="sm" className="mt-7">
             <Link href="/products">All products</Link>
